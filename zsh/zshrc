@@ -157,14 +157,11 @@ else
     alias vi=vim
 fi
 
+alias fixssh='echo $SSH_AUTH_SOCK;eval $(tmux showenv -s SSH_AUTH_SOCK);echo $SSH_AUTH_SOCK'
 alias ip="ip -br -c"
 alias ip6="ip -6 -br -c"
 alias flush-dns="sudo systemd-resolve --flush-caches"
-alias nightynight="sudo systemctl hibernate"
 alias thedots="~/thedots/install"
-
-alias tw-pacman="grep -v '#' ~/thedots/manjaro-pacman | sudo xargs -o pacman -Sy"
-alias tw-yaourt="grep -v '#' ~/thedots/manjaro-yaourt | xargs -o yaourt -Sy"
 
 # ssh-agent customizations
 zstyle :omz:plugins:ssh-agent agent-forwarding on
