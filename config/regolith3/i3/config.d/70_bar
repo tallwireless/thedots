@@ -24,7 +24,7 @@ bar {
   mode $wm.bar.mode
   font pango:$wm.bar.font
   separator_symbol $wm.bar.separatorchar
-  status_command i3status-rs ~/.config/i3/config.toml
+  status_command i3status-rs ~/.config/i3status-rs.config.toml
   tray_output $wm.bar.trayoutput
   strip_workspace_numbers $wm.bar.stripworkspacenumbers
   workspace_min_width $wm.bar.workspace_min_width
