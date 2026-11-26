@@ -1,0 +1,6 @@
+hide_edge_borders none
+show_marks yes
+
+default_border pixel 4
+default_floating_border normal
+font xft:URWGothic-Book 15
