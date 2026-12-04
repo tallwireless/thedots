@@ -184,7 +184,8 @@ set $alt Mod1
 bindsym $mod+space exec --no-startup-id /usr/bin/rofi -show drun
 bindsym $alt+space exec --no-startup-id /usr/bin/rofi -show drun
 bindsym $mod+Shift+Return exec vivaldi
-bindsym $mod+Return exec ghostty
+
+bindsym $mod+Return exec terminator
 
 
 
@@ -251,6 +252,12 @@ bindsym $mod+minus scratchpad show
 #navigate workspaces next / previous
 bindsym $mod+Ctrl+Right workspace next
 bindsym $mod+Ctrl+Left workspace prev
+
+# Move the current workspace to the next output
+# (effectively toggles when you only have two outputs)
+bindsym $mod+Shift+p move workspace to output next
+
+
 
 # toggle tabbed mode
 bindsym $mod+t layout toggle tabbed splith splitv
@@ -394,8 +401,10 @@ bindsym $mod+$wm.binding.lock exec $wm.program.lock_i3
 
 ## Modify // Settings // <> c ##
 for_window [class="regolith-control-center"] floating enable
+for_window [class="Terminator"] floating disable
 bindsym $mod+c exec --no-startup-id regolith-control-center
 
+bindsym $mod+Ctrl+f floating toggle
 
 ## Launch // File Browser // <><Shift> n ##
 bindsym $mod+Shift+n exec --no-startup-id /usr/bin/nautilus
