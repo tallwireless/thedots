@@ -60,7 +60,6 @@
    ~/.gnupg/gpg.conf: gpg/gpg.conf
 
    ~/.gnupg/gpg-agent.conf:
-     glob: true
      path: gpg/gpg-agent.conf.linux
      if: '[ `uname` = Linux ]'
      force: true
@@ -72,26 +71,6 @@
      force: true
 
    ~/.chromaterm.yml: chromaterm/chromaterm.yml
-
-   ~/.bumblebee-status.conf:
-     path: bumblebee/hyde.conf
-     if: '[ `hostname` == "hyde.tallwireless.com"]'
-     force: true
-
-   ~/.bumblebee-status.conf:
-     path: bumblebee/general.conf
-     if: '[ ! `hostname` == "hyde.tallwireless.com"]'
-     force: true
-
-    # forwards
-#   ~/.forward:
-#     path: forwards/sctg
-#     if: '[ ! `grep servercentral /etc/resolv.conf > /dev/null` ]'
-#
-#   ~/.forward:
-#     path: forwards/tallwireless
-#     if: '[ ! `grep tallwireless /etc/resolv.conf > /dev/null` ]'
-
 
 - shell:
   - description: Fix ~/.ssh permissions

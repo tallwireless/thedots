@@ -28,6 +28,7 @@ set.incsearch = true    --incrementally search on /, don't wait for return
 set.hlsearch = true            -- Highlight searches by default
 set.ignorecase = true          -- Case insensitive search...
 set.smartcase = true            -- ...unless uppercase letters are used in the search
+set.mouse = ""
 
 
 ------ Display ----------

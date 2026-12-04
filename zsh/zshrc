@@ -77,7 +77,6 @@ source ~/thedots/zsh/arduino-cli.zsh
 plugins=(
   gpg-agent
   git
-  git-extras
   command-not-found
   zsh-syntax-highlighting
   colored-man-pages
@@ -95,7 +94,6 @@ plugins=(
   jsontools
   nmap
   sudo
-
 )
 
 #if  ! [ -z $SSH_AUTH ]  && [ $SSH_AUTH = "gpg" ]; then
