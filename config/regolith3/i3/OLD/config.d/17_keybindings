@@ -6,7 +6,7 @@ set $alt Mod1
 bindsym $mod+space exec --no-startup-id /usr/bin/rofi -show drun
 bindsym $alt+space exec --no-startup-id /usr/bin/rofi -show drun
 bindsym $mod+Shift+Return exec vivaldi
-bindsym $mod+Return exec terminator
+bindsym $mod+Return exec ghostty
 
 
 

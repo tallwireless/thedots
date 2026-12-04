@@ -22,22 +22,24 @@ set_from_resource $wm.bar.workspace_min_width wm.bar.workspace_min_width 36
 bar {
   position $wm.bar.position
   mode $wm.bar.mode
-  font pango:$wm.bar.font
+  font pango:NotoMono Nerd Font 15
   separator_symbol $wm.bar.separatorchar
   status_command i3status-rs ~/.config/i3status-rs.config.toml
   tray_output $wm.bar.trayoutput
   strip_workspace_numbers $wm.bar.stripworkspacenumbers
   workspace_min_width $wm.bar.workspace_min_width
 
-  colors {
-      background $wm.bar.background.color
-      statusline $wm.bar.statusline.color
-      separator  $wm.bar.separator.color
+     colors {
+        background #222D31
+        statusline #F9FAF9
+        separator  #454947
 
-#                        BORDER  BACKGROUND TEXT
-      focused_workspace  $wm.bar.workspace.focused.border.color      $wm.bar.workspace.focused.background.color   $wm.bar.workspace.focused.text.color
-      active_workspace   $wm.bar.workspace.active.border.color       $wm.bar.workspace.active.background.color    $wm.bar.workspace.active.text.color
-      inactive_workspace $wm.bar.workspace.inactive.border.color     $wm.bar.workspace.inactive.background.color  $wm.bar.workspace.inactive.text.color
-      urgent_workspace   $wm.bar.workspace.urgent.border.color       $wm.bar.workspace.urgent.background.color    $wm.bar.workspace.urgent.text.color
-  }
+#                      border  backgr. text
+        focused_workspace  #F9FAF9 #a25c16 #292F34
+        #focused_workspace  #F9FAF9 #16a085 #292F34
+        active_workspace   #595B5B #353836 #FDF6E3
+        inactive_workspace #595B5B #222D31 #EEE8D5
+        binding_mode       #a25c16 #2C2C2C #F9FAF9
+        urgent_workspace   #a25c16 #FDF6E3 #E5201D
+    }
 }

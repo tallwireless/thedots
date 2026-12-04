@@ -67,15 +67,18 @@ set_from_resource $ws9_key     wm.workspace.09.key 9
 set_from_resource $ws10_key    wm.workspace.10.key 0
 set_from_resource $ws_high_key wm.workspace.high.key Ctrl
 
+
+focus_follows_mouse yes
+
 ###############################################################################
 # Colors and Fonts
 ###############################################################################
 
 # Create variables from Xresources for wm look
-set_from_resource $focused.color.border wm.client.focused.color.border "#002b36"
+set_from_resource $focused.color.border wm.client.focused.color.border "#ff0000"
 set_from_resource $focused.color.background wm.client.focused.color.background "#586e75"
 set_from_resource $focused.color.text wm.client.focused.color.text "#fdf6e3"
-set_from_resource $focused.color.indicator wm.client.focused.color.indicator "#268bd2"
+set_from_resource $focused.color.indicator wm.client.focused.color.indicator "#ff0000"
 set_from_resource $focused.color.child_border wm.client.focused.color.child_border
 
 set_from_resource $focused_inactive.color.border wm.client.focused_inactive.color.border "#002b36"
@@ -99,10 +102,19 @@ set_from_resource $urgent.color.child_border wm.client.urgent.color.child_border
 
 # Window Border color
 # class                 border                             background                         text                               indicator                          child_border
-client.focused          $focused.color.border              $focused.color.background          $focused.color.text                $focused.color.indicator           $focused.color.child_border
-client.focused_inactive $focused_inactive.color.border     $focused_inactive.color.background $focused_inactive.color.text       $focused_inactive.color.indicator  $focused_inactive.color.child_border
-client.unfocused        $unfocused.color.border            $unfocused.color.background        $unfocused.color.text              $unfocused.color.indicator         $unfocused.color.child_border
-client.urgent           $urgent.color.border               $urgent.color.background           $urgent.color.text                 $urgent.color.indicator            $urgent.color.child_border
+#client.focused          $focused.color.border              $focused.color.background          $focused.color.text                $focused.color.indicator           $focused.color.child_border
+#client.focused_inactive $focused_inactive.color.border     $focused_inactive.color.background $focused_inactive.color.text       $focused_inactive.color.indicator  $focused_inactive.color.child_border
+#client.unfocused        $unfocused.color.border            $unfocused.color.background        $unfocused.color.text              $unfocused.color.indicator         $unfocused.color.child_border
+#client.urgent           $urgent.color.border               $urgent.color.background           $urgent.color.text                 $urgent.color.indicator            $urgent.color.child_border
+
+
+client.focused          #556064 #556064 #80FFF9 #FDF6E3
+client.focused_inactive #2F3D44 #2F3D44 #1ABC9C #454948
+client.unfocused        #2F3D44 #2F3D44 #1ABC9C #454948
+client.urgent           #CB4B16 #FDF6E3 #1ABC9C #268BD2
+client.placeholder      #000000 #0c0c0c #ffffff #000000
+
+client.background       #2B2C2B
 
 # Create variables from Xresources for bar look
 set_from_resource $wm.bar.background.color wm.bar.background.color "#002b36"
@@ -149,11 +161,295 @@ set_from_resource $wm.binding.move_down wm.binding.move_down Shift+j
 # WM Config Partials
 ###############################################################################
 
-# Include any user i3 partials
-include $HOME/.config/regolith3/i3/config.d/*
-
 # Start the systemd target manually is the session is not started by systemd
 # Notify systemd about successful session start otherwise
+
+
+smart_borders on
+
+for_window [class=".*"] border pixel
+
+
+hide_edge_borders smart
+show_marks yes
+
+default_border pixel 3
+default_floating_border normal
+font xft:URWGothic-Book 15
+
+set $mod Mod4
+set $alt Mod1
+
+
+bindsym $mod+space exec --no-startup-id /usr/bin/rofi -show drun
+bindsym $alt+space exec --no-startup-id /usr/bin/rofi -show drun
+bindsym $mod+Shift+Return exec vivaldi
+bindsym $mod+Return exec ghostty
+
+
+
+# change borders
+bindsym $mod+u border none
+bindsym $mod+y border pixel 1
+bindsym $mod+n border normal
+
+# change focus
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move focused window
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+semicolon move right
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# workspace back and forth (with/without active container)
+workspace_auto_back_and_forth yes
+bindsym $mod+b workspace back_and_forth
+bindsym $mod+Shift+b move container to workspace back_and_forth; workspace back_and_forth
+
+# split orientation
+bindsym $mod+h split h;exec notify-send 'tile horizontally'
+bindsym $mod+v split v;exec notify-send 'tile vertically'
+bindsym $mod+q split toggle
+
+# toggle fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle
+
+# change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# toggle sticky
+bindsym $mod+Shift+s sticky toggle
+
+# focus the parent container
+bindsym $mod+a focus parent
+
+# move the currently focused window to the scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Show the next scratchpad window or hide the focused scratchpad window.
+# If there are multiple scratchpad windows, this command cycles through them.
+bindsym $mod+minus scratchpad show
+
+#navigate workspaces next / previous
+bindsym $mod+Ctrl+Right workspace next
+bindsym $mod+Ctrl+Left workspace prev
+
+# toggle tabbed mode
+bindsym $mod+t layout toggle tabbed splith splitv
+
+bindsym $mod+BackSpace split toggle
+popup_during_fullscreen smart
+
+
+## move to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+#
+## cycle across workspaces
+bindsym $mod+Tab workspace next
+bindsym $mod+Shift+Tab workspace prev
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# move focused container to workspace, move to workspace
+bindsym $mod+$alt+1 move container to workspace number 1; workspace number 1
+bindsym $mod+$alt+2 move container to workspace number 2; workspace number 2
+bindsym $mod+$alt+3 move container to workspace number 3; workspace number 3
+bindsym $mod+$alt+4 move container to workspace number 4; workspace number 4
+bindsym $mod+$alt+5 move container to workspace number 5; workspace number 5
+bindsym $mod+$alt+6 move container to workspace number 6; workspace number 6
+bindsym $mod+$alt+7 move container to workspace number 7; workspace number 7
+bindsym $mod+$alt+8 move container to workspace number 8; workspace number 8
+bindsym $mod+$alt+9 move container to workspace number 9; workspace number 9
+bindsym $mod+$alt+0 move container to workspace number 10; workspace number 10
+###############################################################################
+# gaps Window Resize
+###############################################################################
+
+## Resize // Window Gaps // <> + - ##
+set_from_resource $wm.binding.inc_gaps wm.binding.inc_gaps Ctrl+plus
+set_from_resource $wm.binding.dec_gaps wm.binding.dec_gaps Ctrl+minus
+bindsym $mod+$wm.binding.dec_gaps gaps inner current minus 6
+bindsym $mod+$wm.binding.inc_gaps gaps inner current plus 6
+
+## Resize // Big Window Gaps // <><Shift> + - ##
+set_from_resource $wm.binding.inc_gaps_big wm.binding.inc_gaps_big Ctrl+Shift+plus
+set_from_resource $wm.binding.dec_gaps_big wm.binding.dec_gaps_big Ctrl+Shift+minus
+bindsym $mod+$wm.binding.dec_gaps_big gaps inner current minus 12
+bindsym $mod+$wm.binding.inc_gaps_big gaps inner current plus 12
+
+###############################################################################
+# gaps Appearance and Behavior
+###############################################################################
+
+# Specify the distance between windows in pixels
+gaps inner 11
+gaps outer 5
+
+# Only enable gaps on a workspace when there is at least one container
+smart_gaps on
+## Resize // Enter Resize Mode // <> r ##
+set_from_resource $wm.resize.small wm.resize.small 6
+set_from_resource $wm.resize.large wm.resize.large 24
+mode "Resize Mode" {
+        # These bindings trigger as soon as you enter the resize mode
+
+        ## Resize // Resize Window // ↑ ↓ ← → ##
+        bindsym Left resize shrink width $wm.resize.small px or $wm.resize.small ppt
+        bindsym Down resize grow height $wm.resize.small px or $wm.resize.small ppt
+        bindsym Up resize shrink height $wm.resize.small px or $wm.resize.small ppt
+        bindsym Right resize grow width $wm.resize.small px or $wm.resize.small ppt
+
+        bindsym Shift+Left resize shrink width $wm.resize.large px or $wm.resize.large ppt
+        bindsym Shift+Down resize grow height $wm.resize.large px or $wm.resize.large ppt
+        bindsym Shift+Up resize shrink height $wm.resize.large px or $wm.resize.large ppt
+        bindsym Shift+Right resize grow width $wm.resize.large px or $wm.resize.large ppt
+
+        ## Resize // Resize Window // k j h l ##
+        bindsym $wm.binding.left resize shrink width $wm.resize.small px or $wm.resize.small ppt
+        bindsym $wm.binding.up resize grow height $wm.resize.small px or $wm.resize.small ppt
+        bindsym $wm.binding.down resize shrink height $wm.resize.small px or $wm.resize.small ppt
+        bindsym $wm.binding.right resize grow width $wm.resize.small px or $wm.resize.small ppt
+
+        bindsym $wm.binding.move_left resize shrink width $wm.resize.large px or $wm.resize.large ppt
+        bindsym $wm.binding.move_up resize grow height $wm.resize.large px or $wm.resize.large ppt
+        bindsym $wm.binding.move_down resize shrink height $wm.resize.large px or $wm.resize.large ppt
+        bindsym $wm.binding.move_right resize grow width $wm.resize.large px or $wm.resize.large ppt
+
+        ## Resize // Exit Resize Mode // Escape or Enter ##
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+set_from_resource $wm.binding.resize_mode wm.binding.resize_mode r
+bindsym $mod+$wm.binding.resize_mode mode "Resize Mode"
+###############################################################################
+# Session Management
+###############################################################################
+
+## Session // Exit App // <><Shift> q ##
+set_from_resource $wm.binding.exit_app wm.binding.exit_app Shift+q
+bindsym $mod+$wm.binding.exit_app [con_id="__focused__"] kill
+
+## Session // Terminate App // <><Alt> q ##
+set_from_resource $wm.binding.kill_app wm.binding.kill_app q
+bindsym $mod+$alt+$wm.binding.kill_app [con_id="__focused__"] exec --no-startup-id kill -9 $(xdotool getwindowfocus getwindowpid)
+
+## Session // Reload WM Config // <><Shift> c ##
+set_from_resource $wm.binding.reload wm.binding.reload Shift+c
+bindsym $mod+$wm.binding.reload reload
+
+
+## Session // Restart WM // <><Ctrl> r ##
+set_from_resource $wm.binding.restart wm.binding.restart Ctrl+r
+bindsym $mod+$wm.binding.restart restart
+
+## Session // Logout // <><Shift> e ##
+set_from_resource $wm.binding.logout wm.binding.logout Shift+e
+set_from_resource $wm.program.logout wm.program.logout /usr/bin/gnome-session-quit --logout
+bindsym $mod+$wm.binding.logout exec $wm.program.logout
+
+
+## Session // Lock Screen // <> Escape ##
+set_from_resource $wm.binding.lock wm.binding.lock Escape
+set_from_resource $wm.program.lock_i3 wm.program.lock_i3 dbus-send --type=method_call --dest=org.gnome.ScreenSaver /org/gnome/ScreenSaver org.gnome.ScreenSaver.Lock
+bindsym $mod+$wm.binding.lock exec $wm.program.lock_i3
+
+
+## Modify // Settings // <> c ##
+for_window [class="regolith-control-center"] floating enable
+bindsym $mod+c exec --no-startup-id regolith-control-center
+
+
+## Launch // File Browser // <><Shift> n ##
+bindsym $mod+Shift+n exec --no-startup-id /usr/bin/nautilus
+
+
+exec --no-startup-id /usr/libexec/gnome-flashback-media-keys
+###############################################################################
+# WM Bar
+###############################################################################
+
+# Toggle bar visibility
+## Modify // Toggle Bar // <> i ##
+bindsym $mod+i bar mode toggle
+
+
+# i3xrocks config file. Override this for a custom status bar generator.
+#set_from_resource $wm.bar.status_command wm.bar.status_command i3xrocks -u ~/.config/regolith3/i3xrocks/conf.d -d /usr/share/i3xrocks/conf.d
+
+# The bar configuration
+bar {
+  position bottom
+  mode dock
+  font pango:NotoMono Nerd Font 15
+  separator_symbol " "
+  status_command i3status-rs ~/.config/i3status-rs.config.toml
+  tray_output primary
+  strip_workspace_numbers no
+  workspace_min_width 36
+
+     colors {
+        background #222D31
+        statusline #F9FAF9
+        separator  #454947
+
+#                      border  backgr. text
+        focused_workspace  #F9FAF9 #a25c16 #292F34
+        #focused_workspace  #F9FAF9 #16a085 #292F34
+        active_workspace   #595B5B #353836 #FDF6E3
+        inactive_workspace #595B5B #222D31 #EEE8D5
+        binding_mode       #a25c16 #2C2C2C #F9FAF9
+        urgent_workspace   #a25c16 #FDF6E3 #E5201D
+    }
+}
+# Start the installed regolith-compositor
+exec_always --no-startup-id /usr/share/regolith-compositor/init
+
+# Hide the mouse pointer if unused for a duration
+exec --no-startup-id /usr/bin/unclutter -b
+
+
 exec --no-startup-id [ -z "${NOTIFY_SOCKET-}" ] \
   && systemctl --user start regolith-x11.target \
   || systemd-notify --ready
+exec --no-startup-id systemctl --user import-environment XDG_CURRENT_DESKTOP DISPLAY I3SOCK
+exec --no-startup-id hash dbus-update-activation-environment 2>/dev/null && \
+     dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP DISPLAY I3SOCK
+exec --no-startup-id xmodmap ~/.xmodmaprc

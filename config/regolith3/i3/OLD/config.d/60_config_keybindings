@@ -7,10 +7,10 @@ set_from_resource $wm.binding.settings wm.binding.settings c
 set_from_resource $wm.program.settings wm.program.settings regolith-control-center
 bindsym $mod+$wm.binding.settings exec --no-startup-id $wm.program.settings
 
-## Modify // Display Settings // <> d ##
-set_from_resource $wm.binding.display wm.binding.display d
-set_from_resource $wm.program.display wm.program.display regolith-control-center display
-bindsym $mod+$wm.binding.display exec --no-startup-id $wm.program.display
+### Modify // Display Settings // <> d ##
+#set_from_resource $wm.binding.display wm.binding.display d
+#set_from_resource $wm.program.display wm.program.display regolith-control-center display
+#bindsym $mod+$wm.binding.display exec --no-startup-id $wm.program.display
 
 ### Modify // Wifi Settings // <> w ##
 #set_from_resource $wm.binding.wifi wm.binding.wifi w
